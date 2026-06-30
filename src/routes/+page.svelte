@@ -1,31 +1,82 @@
 <script lang="ts">
+	import { _ } from 'svelte-i18n';
+	import { locale } from 'svelte-i18n';
+	import { getContext } from 'svelte';
+
 	export let data;
+
+	const toggleLanguage = getContext('toggleLanguage');
+	const currentLocale = getContext('currentLocale');
 </script>
 
 <svelte:head>
-	<title>FreeSpeech AAC - Free and Open-Source AAC For Everyone</title>
+	<title>
+		{#if $locale === 'fr'}
+			FreeSpeech CAA - CAA gratuit et open-source pour tous
+		{:else}
+			FreeSpeech AAC - Free and Open-Source AAC For Everyone
+		{/if}
+	</title>
 	<meta
 		name="description"
-		content="AAC designed to last, FreeSpeech AAC is a free and open-source AAC app for everyone. Communicate with symbols and text, and generate ultra-realistic AI voices for free."
+		content={$locale === 'fr'
+			? 'CAA conçu pour durer, FreeSpeech CAA est une application CAA gratuite et open-source pour tous. Communiquez avec des symboles et du texte, et générez des voix IA ultra-réalistes gratuitement.'
+			: 'AAC designed to last, FreeSpeech AAC is a free and open-source AAC app for everyone. Communicate with symbols and text, and generate ultra-realistic AI voices for free.'}
 	/>
 </svelte:head>
 
 <div class="fixed left-0 top-0 z-40 w-screen border-b border-zinc-300 bg-zinc-100">
 	<div class="mx-auto flex h-[60px] w-[90%] max-w-[1200px] items-center p-2">
-		<img src="/favicon.png" class="mix-blend-multiply" width={40} alt="asdasd" />
+		<img src="/favicon.png" class="mix-blend-multiply" width={40} alt="FreeSpeech" />
 		<p class="text-lg font-semibold">FreeSpeech <span class="text-sm font-light">AAC</span></p>
 		<div class="flex-1" />
+
+		<!-- Language Selector -->
+		<div class="mr-4 flex items-center gap-2">
+			<button
+				on:click={() => {
+					locale.set('en');
+					localStorage.setItem('locale', 'en');
+				}}
+				class={`px-2 py-1 rounded transition-colors ${
+					$locale === 'en'
+						? 'bg-blue-600 text-white'
+						: 'text-zinc-600 hover:bg-zinc-200'
+				}`}
+			>
+				EN
+			</button>
+			<span class="text-zinc-400">|</span>
+			<button
+				on:click={() => {
+					locale.set('fr');
+					localStorage.setItem('locale', 'fr');
+				}}
+				class={`px-2 py-1 rounded transition-colors ${
+					$locale === 'fr'
+						? 'bg-blue-600 text-white'
+						: 'text-zinc-600 hover:bg-zinc-200'
+				}`}
+			>
+				FR
+			</button>
+		</div>
+
 		{#if data.user}
 			<a
 				class="ml-4 rounded-md border border-blue-600 bg-blue-600 p-1 px-3 text-blue-50 transition-all hover:bg-transparent hover:text-blue-600"
-				href="/app/dashboard">Go to App <i class="bi bi-box-arrow-in-right" /></a
+				href="/app/dashboard"
 			>
+				{$_('nav.goToApp')} <i class="bi bi-box-arrow-in-right" />
+			</a>
 		{:else}
-			<a class="hover:underline" href="/login">Login</a>
+			<a class="hover:underline" href="/login">{$_('nav.login')}</a>
 			<a
 				class="ml-4 rounded-md border border-blue-600 bg-blue-600 p-1 px-3 text-blue-50 transition-all hover:bg-transparent hover:text-blue-600"
-				href="/register">Create Account</a
+				href="/register"
 			>
+				{$_('nav.createAccount')}
+			</a>
 		{/if}
 	</div>
 </div>
@@ -40,7 +91,7 @@
 				class="absolute left-0 top-0 grid h-full w-full place-items-center bg-[rgba(255,255,255,0.5)]"
 			>
 				<h1 class="w-fit text-center text-4xl font-bold text-zinc-800">
-					Free and Open-Source AAC <span class="border-b-8 border-blue-500">For Everyone</span>.
+					{$_('hero.title')} <span class="border-b-8 border-blue-500">{$_('hero.titleHighlight')}</span>.
 				</h1>
 			</div>
 		</div>
@@ -53,72 +104,50 @@
 				<p class="mt-4 text-center text-xl font-bold">FreeSpeech AAC</p>
 			</div>
 			<div class="flex max-w-[500px] flex-col gap-2 text-left">
-				<p class="text-xl font-semibold">Turn Tapping into Talking with FreeSpeech AAC</p>
+				<p class="text-xl font-semibold">{$_('pitch.heading')}</p>
 				<p>
-					Communication goes beyond the power of speech, and FreeSpeech AAC understands this. As a
-					free and open-source AAC (Augmentative and Alternative Communication) app, we provide a
-					daily communication tool for children, teens, and adults who may not have the ability to
-					speak. The development of language skills is also possible with our easy-to-navigate
-					interface. With only a few taps after creating an account and launching the app, users can
-					instantly start sharing their thoughts with the world.
+					{$_('pitch.description')}
 				</p>
 			</div>
 		</div>
 		<!-- features -->
 		<div class="flex flex-col gap-4 border-b border-zinc-300 p-8 text-lg">
-			<h1 class="text-3xl font-bold">Features:</h1>
+			<h1 class="text-3xl font-bold">{$_('features.title')}</h1>
 			<p>
-				<span class="font-semibold">Free Forever</span> - FreeSpeech AAC will always be free for everyone
-				to use. We do our best to offer premium features such as AI voice generation and file hosting
-				to free users through community donations. We do not plan on adding a paid tier to the app, or
-				offering paid features.
+				<span class="font-semibold">{$_('features.free.title')}</span> - {$_('features.free.description')}
 			</p>
 			<p>
-				<span class="font-semibold">Support for iOS, Android, Mac, PC, and Linux</span> - FreeSpeech
-				AAC was designed to run on almost any tablet or computer, so there's no need to worry about purchasing
-				expensive devices to access FreeSpeech AAC.
+				<span class="font-semibold">{$_('features.multiplatform.title')}</span> - {$_('features.multiplatform.description')}
 			</p>
 			<p>
-				<span class="font-semibold">Cross-Device Sharing & Compatibility</span> - By default all FreeSpeech
-				AAC pages and projects are cross-compatible between devices, so if you are sharing a page between
-				a Windows computer and an iOS device, there will be no issues with the page's layout or functionality.
+				<span class="font-semibold">{$_('features.crossDevice.title')}</span> - {$_('features.crossDevice.description')}
 			</p>
 			<p>
-				<span class="font-semibold">Ultra-Realistic AI Generated Voices</span> - FreeSpeech AAC uses
-				AI generated voices via ElevenLabs to generate incredibly realisic voices for users. These voices
-				have tonality, inflection, and emotion. These are some of the highest quality voices on the market
-				today, and we are so excited to deliver them to you for free.
+				<span class="font-semibold">{$_('features.aiVoices.title')}</span> - {$_('features.aiVoices.description')}
 			</p>
 			<p>
-				<span class="font-semibold">Easy-to-Use Interface</span> - We strive to create intuitive interfaces
-				that can be utilized by casual and advanced users to create a communication experience tailored
-				to the user.
+				<span class="font-semibold">{$_('features.interface.title')}</span> - {$_('features.interface.description')}
 			</p>
 			<p>
-				<span class="font-semibold">Secure & Open-Source</span> - FreeSpeech AAC is 100% open-source
-				meaning that all the source code that makes up the app is public, and can be improved and iterrated
-				on by the community. That being said, no private user data is exposed. All user data is stored
-				in a secure postgres database. The only data that is collected is the projects and pages a user
-				has created, we do not store information about communication history or anything of that nature.
-				We will never sell your information.
+				<span class="font-semibold">{$_('features.security.title')}</span> - {$_('features.security.description')}
 			</p>
 			<p class="text-zinc-400">
-				Text Documentation and Tutorial Videos <span class="italic">(Coming Soon)</span>
+				{$_('features.coming.text')} <span class="italic">{$_('features.coming.label')}</span>
 			</p>
 			<p class="text-zinc-400">
-				Expansive Symbol and Icon Library <span class="italic">(Coming Soon)</span>
+				{$_('features.coming.symbols')} <span class="italic">{$_('features.coming.label')}</span>
 			</p>
-			<p class="text-zinc-400">Pre-Made AAC Projects <span class="italic">(Coming Soon)</span></p>
+			<p class="text-zinc-400"
+				>{$_('features.coming.projects')} <span class="italic">{$_('features.coming.label')}</span></p
+			>
 			<p class="text-zinc-400">
-				Shared Community AAC Projects and Pages <span class="italic">(Coming Soon)</span>
+				{$_('features.coming.community')} <span class="italic">{$_('features.coming.label')}</span>
 			</p>
 			<p class="text-zinc-400">
-				Complete Offline Support <span class="italic">(Coming Soon)</span>
+				{$_('features.coming.offline')} <span class="italic">{$_('features.coming.label')}</span>
 			</p>
 			<p class="text-zinc-400">
-				Organization & Enterprise Features for Schools and Clinics <span class="italic"
-					>(Coming Soon)</span
-				>
+				{$_('features.coming.enterprise')} <span class="italic">{$_('features.coming.label')}</span>
 			</p>
 		</div>
 		<!-- Github -->
@@ -130,14 +159,14 @@
 				href="https://github.com/merkie/freespeech"
 				target="_blank"
 			>
-				<i class="bi bi-github mr-2" />Check out the source code on GitHub!</a
+				<i class="bi bi-github mr-2" />{$_('footer.github')}</a
 			>
 			<a
 				class="rounded-md border border-red-500 bg-red-600 p-2 px-3 text-red-50"
 				href="https://github.com/sponsors/Merkie"
 				target="_blank"
 			>
-				<i class="bi bi-heart mr-2" />Sponsor the Project</a
+				<i class="bi bi-heart mr-2" />{$_('footer.sponsor')}</a
 			>
 		</div>
 		<!-- footer -->

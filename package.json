@@ -43,6 +43,7 @@
 		"image-resize": "^1.4.1",
 		"jszip": "^3.10.1",
 		"svelte-file-dropzone": "^2.0.4",
+		"svelte-i18n": "^3.7.4",
 		"tailwind-merge": "^2.3.0"
 	}
 }
