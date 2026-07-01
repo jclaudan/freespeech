@@ -1,17 +1,13 @@
 <script lang="ts">
 	import { _ } from 'svelte-i18n';
-	import { locale } from 'svelte-i18n';
-	import { getContext } from 'svelte';
+	import { CurrentLocale } from '$ts/client/stores';
 
 	export let data;
-
-	const toggleLanguage = getContext('toggleLanguage');
-	const currentLocale = getContext('currentLocale');
 </script>
 
 <svelte:head>
 	<title>
-		{#if $locale === 'fr'}
+		{#if $CurrentLocale === 'fr'}
 			FreeSpeech CAA - CAA gratuit et open-source pour tous
 		{:else}
 			FreeSpeech AAC - Free and Open-Source AAC For Everyone
@@ -19,7 +15,7 @@
 	</title>
 	<meta
 		name="description"
-		content={$locale === 'fr'
+		content={$CurrentLocale === 'fr'
 			? 'CAA conçu pour durer, FreeSpeech CAA est une application CAA gratuite et open-source pour tous. Communiquez avec des symboles et du texte, et générez des voix IA ultra-réalistes gratuitement.'
 			: 'AAC designed to last, FreeSpeech AAC is a free and open-source AAC app for everyone. Communicate with symbols and text, and generate ultra-realistic AI voices for free.'}
 	/>
@@ -35,11 +31,11 @@
 		<div class="mr-4 flex items-center gap-2">
 			<button
 				on:click={() => {
-					locale.set('en');
+					CurrentLocale.set('en');
 					localStorage.setItem('locale', 'en');
 				}}
 				class={`px-2 py-1 rounded transition-colors ${
-					$locale === 'en'
+					$CurrentLocale === 'en'
 						? 'bg-blue-600 text-white'
 						: 'text-zinc-600 hover:bg-zinc-200'
 				}`}
@@ -49,11 +45,11 @@
 			<span class="text-zinc-400">|</span>
 			<button
 				on:click={() => {
-					locale.set('fr');
+					CurrentLocale.set('fr');
 					localStorage.setItem('locale', 'fr');
 				}}
 				class={`px-2 py-1 rounded transition-colors ${
-					$locale === 'fr'
+					$CurrentLocale === 'fr'
 						? 'bg-blue-600 text-white'
 						: 'text-zinc-600 hover:bg-zinc-200'
 				}`}

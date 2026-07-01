@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { _ } from 'svelte-i18n';
+	import { CurrentLocale } from '$ts/client/stores';
 	import BottomNavigation from '$components/common/BottomNavigation.svelte';
 	import Loader from '$components/common/Loader.svelte';
 	import { Loading } from '$ts/client/stores';
@@ -12,6 +14,11 @@
 			.find((c) => c.trim().startsWith('token='))
 			?.split('=')[1];
 		window.localStorage.setItem('token', tokenCookie || '');
+
+		// Set project locale from data if available
+		if (data.projectLocale) {
+			CurrentLocale.set(data.projectLocale);
+		}
 	});
 </script>
 

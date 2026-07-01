@@ -10,8 +10,11 @@ export type IElevenLabsVoice =
 	| 'Adam'
 	| 'Sam';
 
+export type LanguageCode = 'en' | 'fr';
+
 export type LocalSettings = {
 	offlineVoice: string;
+	locale: LanguageCode;
 	elevenLabsVoice: IElevenLabsVoice;
 	voiceGenerator: IVoiceGenerator;
 	speakOnTap: boolean;
@@ -36,6 +39,7 @@ export type User = {
 	name: string;
 	password: string | null;
 	profileImgUrl: string | null;
+	locale: LanguageCode;
 	elevenLabsApiKey: string | null;
 	usePersonalElevenLabsKey: boolean;
 	createdAt: Date;
@@ -53,6 +57,7 @@ export type Project = {
 	name: string;
 	description: string | null;
 	imageUrl: string | null;
+	locale: LanguageCode;
 	columns: number;
 	rows: number;
 	isPublic: boolean;
@@ -72,6 +77,7 @@ export type TilePage = {
 	userId: string;
 
 	name: string;
+	locale: LanguageCode;
 	isPublic: boolean;
 
 	createdAt: Date;

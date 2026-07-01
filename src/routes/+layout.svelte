@@ -1,6 +1,7 @@
 <script>
 	import { setContext } from 'svelte';
 	import { locale } from 'svelte-i18n';
+	import { CurrentLocale } from '$ts/client/stores';
 	import '../app.css';
 	import '../i18n';
 
@@ -8,18 +9,10 @@
 
 	setContext('media_uri', data.media_uri);
 
-	function toggleLanguage() {
-		if ($locale === 'en') {
-			locale.set('fr');
-			localStorage.setItem('locale', 'fr');
-		} else {
-			locale.set('en');
-			localStorage.setItem('locale', 'en');
-		}
+	// Sync svelte-i18n locale with our stores
+	$: if ($CurrentLocale) {
+		locale.set($CurrentLocale);
 	}
-
-	setContext('toggleLanguage', toggleLanguage);
-	setContext('currentLocale', locale);
 </script>
 
 <slot />

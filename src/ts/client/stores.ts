@@ -59,6 +59,10 @@ export const OfflineVoiceUri = writable<string | null>(null);
 export const EnableSentenceCopyButton = writable(false);
 export const EnableTileAnimations = writable(true);
 
+// language settings
+export const CurrentLocale = writable<'en' | 'fr'>('en');
+export const ProjectLocale = writable<'en' | 'fr'>('en');
+
 if (browser) {
 	const enableThirdPartyVoiceProviders = localStorage.getItem('enableThirdPartyVoiceProviders');
 	if (enableThirdPartyVoiceProviders) {
@@ -107,12 +111,21 @@ if (browser) {
 	EnableTileAnimations.subscribe((value) => {
 		localStorage.setItem('enableTileAnimations', value.toString());
 	});
+
+	const currentLocale = localStorage.getItem('locale') as 'en' | 'fr' | null;
+	if (currentLocale) {
+		CurrentLocale.set(currentLocale);
+	}
+	CurrentLocale.subscribe((value) => {
+		localStorage.setItem('locale', value);
+	});
 }
 
 // Browser-based settings
 
 const defaultLocalSettings: LocalSettingsType = {
 	offlineVoice: '',
+	locale: 'en',
 	elevenLabsVoice: 'Rachel',
 	voiceGenerator: 'offline',
 	speakOnTap: true,
